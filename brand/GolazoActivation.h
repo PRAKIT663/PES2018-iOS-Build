@@ -63,7 +63,7 @@ static NSString *NRInstallation(void) {
     }
     if (bytes.length != 32) return nil;
     NSMutableString *token = [NSMutableString stringWithCapacity:64];
-    const uint8_t *raw = bytes.bytes;
+    const uint8_t *raw = (const uint8_t *)bytes.bytes;
     for (NSUInteger i = 0; i < bytes.length; i++) [token appendFormat:@"%02x", (unsigned)raw[i]];
     return token;
 }
