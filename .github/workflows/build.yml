@@ -45,6 +45,30 @@ jobs:
           ref: 7a2abe4fd360098bc5c21a730240fd08a978e510
           persist-credentials: false
 
+      # Golazo 360: this repository's brand/ folder (icons, launcher art, own activation).
+      - uses: actions/checkout@v4
+        with:
+          path: golazo
+          sparse-checkout: brand
+          persist-credentials: false
+
+      - name: Golazo 360 branding and activation
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --retry 3 \
+            'https://dragon-ball-activation.fcprakit02443.workers.dev/naruto/offline/public-key' > "$RUNNER_TEMP/issuer.json"
+          python3 - "$RUNNER_TEMP/issuer.json" <<'PY'
+          import base64, json, sys
+          from pathlib import Path
+          data = json.loads(Path(sys.argv[1]).read_text())
+          raw = base64.b64decode(data["publicKey"], validate=True)
+          if data.get("game") != "naruto-storm-4-a16" or len(raw) != 65 or raw[0] != 4:
+              raise SystemExit("Invalid issuer key")
+          Path("runtime/ios/NarutoIssuer.h").write_text('#define NR_PUBLIC_KEY @"%s"\n' % base64.b64encode(raw).decode())
+          PY
+          python3 golazo/brand/apply.py golazo/brand
+          rm -rf golazo
+
       - name: Verify launcher source branch
         run: |
           echo "Building ref: $GITHUB_REF"
@@ -441,6 +465,7 @@ jobs:
           cp -R "$MOLTENVK_FRAMEWORK" "$app/Frameworks/"
           cp cmake/ios/icon/*.png "$app/"
           cp runtime/ios/pes2018-launcher.jpg "$app/"
+          cp runtime/ios/golazo-activation.png "$app/"
           # The launcher's background song lives in the private build repo, not
           # in this public one. A build without access to it ships no song.
           if [ -n "$RELEASE_TOKEN" ] && [ -n "$RELEASE_REPO" ]; then
