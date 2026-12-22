@@ -1,0 +1,72 @@
+        CATextLayer* defWord = nil;
+=====
+        CATextLayer* defWord = nil;
+        CAShapeLayer* icon = nil;   // Golazo 360: what the button does
+=====
+            c.defWord.foregroundColor = [UIColor colorWithRed:0.55 green:0.8 blue:1.0 alpha:0.9].CGColor;
+=====
+            c.defWord.foregroundColor = [UIColor colorWithRed:0.55 green:0.8 blue:1.0 alpha:0.9].CGColor;
+            c.icon = [CAShapeLayer layer];
+            c.icon.fillColor = nil;
+            c.icon.strokeColor = UIColor.whiteColor.CGColor;
+            c.icon.lineCap = kCALineCapRound;
+            c.icon.lineJoin = kCALineJoinRound;
+            [self.layer addSublayer:c.icon];
+            c.word.shadowColor = UIColor.blackColor.CGColor;
+            c.word.shadowOpacity = 0.9f;
+            c.word.shadowRadius = 2;
+            c.word.shadowOffset = CGSizeMake(0, 1);
+=====
+        Put(c.defWord, g.exists ? ios::l10n::Tr(g.defence) : @"");
+        PlaceText(c.text, CGPointMake(c.centre.x, c.centre.y - c.radius * 0.5), c.radius * 2, c.radius * 0.34);
+        c.text.foregroundColor = ControlRim(c.label);   // the letter in its Xbox colour
+        FitText(c.word, CGPointMake(c.centre.x, c.centre.y + c.radius * 0.02), c.radius * 1.75, c.radius * 0.4);
+        FitText(c.defWord, CGPointMake(c.centre.x, c.centre.y + c.radius * 0.5), c.radius * 1.6, c.radius * 0.22);
+=====
+        Put(c.defWord, @"");
+        // Golazo 360 style C: the icon in the ring, the Xbox letter as a tag on its lower edge, the action under the ring.
+        const char* iconName = std::strlen(c.label) == 1
+            ? (bit == g_roles.pass ? "pass" : bit == g_roles.shoot ? "shoot" : bit == g_roles.lob ? "lob" : bit == g_roles.through ? "through" : nullptr)
+            : !g.exists ? nullptr : !std::strcmp(g.name, "SPRINT") ? "sprint" : !std::strcmp(g.name, "SPECIAL") ? "special"
+            : !std::strcmp(g.name, "MODIFIER") ? "modifier" : !std::strcmp(g.name, "MANUAL") ? "manual" : nullptr;
+        {
+            UIBezierPath* icon = GolazoIcon(iconName);
+            const CGFloat side = c.radius * 1.05, unit = side / 24.0;
+            [icon applyTransform:CGAffineTransformMake(unit, 0, 0, unit, c.centre.x - side / 2.0, c.centre.y - side / 2.0 - c.radius * 0.04)];
+            c.icon.path = icon.CGPath;
+            c.icon.lineWidth = std::max<CGFloat>(1.6, c.radius * 0.075);
+        }
+        PlaceText(c.text, CGPointMake(c.centre.x, c.centre.y + c.radius * 0.98), c.radius * (std::strlen(c.label) == 1 ? 0.62 : 0.86), c.radius * 0.26);
+        c.text.foregroundColor = ControlRim(c.label);   // the letter in its Xbox colour
+        c.text.backgroundColor = [UIColor colorWithWhite:0 alpha:0.72].CGColor;
+        c.text.cornerRadius = c.radius * 0.16;
+        c.text.borderWidth = 1;
+        c.text.borderColor = ControlRim(c.label);
+        FitText(c.word, CGPointMake(c.centre.x, c.centre.y + c.radius * 1.45), c.radius * 2.6, c.radius * 0.3);
+        FitText(c.defWord, CGPointMake(c.centre.x, c.centre.y + c.radius * 1.45), c.radius * 1.6, c.radius * 0.2);
+=====
+            c.shape.fillColor = held ? [UIColor colorWithRed:red green:green blue:blue alpha:0.55].CGColor
+                                     : [UIColor colorWithRed:red * 0.16 green:green * 0.16 blue:blue * 0.16 alpha:0.6].CGColor;
+            c.shape.lineWidth = held ? 3 : 2.5;
+            c.shape.shadowColor = ControlRim(c.label);
+            c.shape.shadowOffset = CGSizeZero;
+            c.shape.shadowOpacity = held ? 0.95f : 0.5f;
+            c.shape.shadowRadius = held ? 10 : 5;
+=====
+            c.shape.fillColor = held ? [UIColor colorWithRed:red green:green blue:blue alpha:0.5].CGColor
+                                     : [UIColor colorWithWhite:0 alpha:0.18].CGColor;
+            c.shape.lineWidth = held ? 2.5 : 1.8;
+            c.shape.shadowColor = ControlRim(c.label);
+            c.shape.shadowOffset = CGSizeZero;
+            c.shape.shadowOpacity = held ? 0.9f : 0.0f;
+            c.shape.shadowRadius = held ? 10 : 0;
+=====
+        if (c.word) c.word.hidden = c.defWord.hidden = !on;
+=====
+        if (c.word) c.word.hidden = c.defWord.hidden = !on;
+        if (c.icon) c.icon.hidden = !on;
+=====
+        if (c.word) c.word.opacity = c.defWord.opacity = faint;
+=====
+        if (c.word) c.word.opacity = c.defWord.opacity = faint;
+        if (c.icon) c.icon.opacity = faint;

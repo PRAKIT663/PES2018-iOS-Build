@@ -79,6 +79,7 @@ edit('runtime/ios/app.mm', [
     ('On My iPhone → PES2018', 'On My iPhone → Golazo 360'),
     ('File Sharing → PES2018', 'File Sharing → Golazo 360'),
 ])
+exec((brand / 'src' / 'style_c.py').read_text())
 s = (src / 'runtime/ios/app.mm').read_text()
 for gone in ('jamesmith97', 'forms.gle', 'discord.gg'):
     if gone in s:
