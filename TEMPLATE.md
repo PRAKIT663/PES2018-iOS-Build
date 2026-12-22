@@ -1,6 +1,6 @@
 # ฐานสำหรับพอร์ตเกม Xbox 360 เกมถัดไป
 
-สถานะนี้ถูกเก็บไว้ที่แท็ก `pes2018-base-v1` (Golazo 360 build 5: หน้าหลักแบบ C, ปุ่มแบบ C, ระบบเปิดใช้งานของตัวเอง)
+สถานะนี้ถูกเก็บไว้ที่ branch `base/pes2018-v1` (อย่า push ทับ branch นี้) (Golazo 360 build 5: หน้าหลักแบบ C, ปุ่มแบบ C, ระบบเปิดใช้งานของตัวเอง)
 
 ## ส่วนที่ใช้ซ้ำได้กับเกมอื่น
 | ส่วน | ไฟล์ | หมายเหตุ |
@@ -19,6 +19,6 @@
 
 ## เริ่มเกมใหม่
 1. สร้างรีโปใหม่ (public) สำหรับ workflow และรีโปส่วนตัวสำหรับ IPA
-2. คัดลอก `.github/workflows/build.yml` และ `brand/` จากแท็ก `pes2018-base-v1`
+2. คัดลอก `.github/workflows/build.yml` และ `brand/` จาก branch `base/pes2018-v1`
 3. เปลี่ยน checkout ต้นทางเป็นโปรเจกต์ของเกมใหม่ (pin commit) และแก้ anchor ใน `apply.py` ให้ตรงกับซอร์สใหม่
 4. ตั้ง secrets: `GAME_URL`, `RELEASE_REPO`, `RELEASE_TOKEN`, `ARTIFACT_PASSWORD`
